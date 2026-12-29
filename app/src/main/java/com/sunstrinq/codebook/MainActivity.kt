@@ -1,5 +1,6 @@
 package com.sunstrinq.codebook
 
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -62,7 +63,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-@Preview
+@Preview()
 fun MainPreview() {
     SunstrinqCodebookTheme {
         Scaffold { paddingValues ->
@@ -74,3 +75,18 @@ fun MainPreview() {
         }
     }
 }
+
+@Composable
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_YES)
+fun MainDarkModePreview() {
+    SunstrinqCodebookTheme {
+        Scaffold { paddingValues ->
+            HomeScreenContent(
+                modifier = Modifier.padding(paddingValues),
+                onFeatureClick = {},
+                onGitHubClick = {}
+            )
+        }
+    }
+}
+
